@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Scriptly — Image to text</title>
+  <script defer src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Scriptly home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>scriptly<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="topbar-actions" aria-label="Main navigation">
+      <a class="nav-link" href="about.html">About</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span>
+      </button>
+      <div class="topbar-note"><span class="status-dot"></span> Your workspace is private</div>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <section class="intro">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> IMAGE TO TEXT</div>
+        <h1>Make your words<br>work <span>for you.</span></h1>
+        <p>Turn a photo of a page into text you can edit, copy, and take anywhere.</p>
+        <a class="text-link" href="#workbench">Get started <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="A notebook and pen ready for writing" fetchpriority="high">
+        <figcaption class="hero-caption"><span class="hero-caption-mark" aria-hidden="true">✦</span><span>Good ideas deserve to be editable.</span><a href="https://unsplash.com" target="_blank" rel="noreferrer">Photo: Unsplash</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="workbench" id="workbench" aria-label="Image to text workspace">
+      <article class="panel source-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="step-label">STEP 01</span>
+            <h2>Add your image</h2>
+          </div>
+          <span class="panel-icon" aria-hidden="true">↗</span>
+        </div>
+
+        <label class="mode-label" for="recognition-mode">Text style</label>
+        <select class="mode-select" id="recognition-mode">
+          <option value="handwriting">Handwriting · better for cursive</option>
+          <option value="printed">Printed text</option>
+        </select>
+
+        <label class="dropzone" id="dropzone" for="image-input">
+          <input id="image-input" type="file" accept="image/*" capture="environment">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4h14v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="drop-title">Drop your image here</span>
+          <span class="drop-subtitle">or <span class="browse-link">browse files</span></span>
+          <span class="file-hint">JPG, PNG, WEBP · up to 20 MB</span>
+        </label>
+
+        <div class="preview-wrap" id="preview-wrap" hidden>
+          <img id="image-preview" alt="Selected image preview">
+          <button class="remove-image" id="remove-image" type="button" aria-label="Remove selected image">×</button>
+          <div class="image-caption">
+            <span class="file-badge" aria-hidden="true">IMG</span>
+            <span id="file-name" class="file-name"></span>
+          </div>
+        </div>
+
+        <button class="primary-button" id="extract-button" type="button" disabled>
+          <span id="extract-label">Extract text</span><span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="progress-area" id="progress-area" hidden aria-live="polite">
+          <div class="progress-copy"><span id="progress-label">Preparing image…</span><span id="progress-value">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">⌑</span> Your image stays in the browser. First handwriting use downloads about 65 MB of model files.</p>
+      </article>
+
+      <article class="panel editor-panel">
+        <div class="panel-heading editor-heading">
+          <div>
+            <span class="step-label">STEP 02</span>
+            <h2>Your editable text</h2>
+          </div>
+          <span class="ready-badge" id="editor-status"><span></span> Ready</span>
+        </div>
+
+        <div class="editor-wrap">
+          <div class="editor-placeholder" id="editor-placeholder">
+            <span class="document-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M13 7.5h15l8 8V40H13V7.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M28 8v8h8M18 23h13M18 28h13M18 33h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <strong>Your text will appear here</strong>
+            <span>Upload a photo and extract the text to get started.</span>
+          </div>
+          <textarea id="text-output" aria-label="Recognized text, editable" placeholder="Your recognized text will appear here…" spellcheck="true" disabled></textarea>
+        </div>
+
+        <div class="editor-footer">
+          <div class="text-count"><span id="word-count">0 words</span><span class="count-divider"></span><span id="character-count">0 characters</span></div>
+          <div class="editor-actions">
+            <button class="secondary-button" id="copy-button" type="button" disabled><span aria-hidden="true">▢</span> Copy</button>
+            <button class="download-button" id="download-button" type="button" disabled><span aria-hidden="true">↓</span> Download .txt</button>
+          </div>
+        </div>
+        <p class="error-message" id="error-message" role="alert" hidden></p>
+      </article>
+    </section>
+    <footer class="page-footer"><span>Made for the ideas hiding in your pages.</span><span>English recognition · results may need proofreading</span></footer>
+  </main>
+</body>
+</html>
